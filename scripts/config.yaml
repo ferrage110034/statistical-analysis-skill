@@ -1,0 +1,65 @@
+# Statistical Analysis Skill Configuration
+# Used by scripts/stat_analysis.py
+
+# Confidence level for intervals (default 95%)
+confidence_level: 0.95
+
+# Alpha level for significance tests
+alpha: 0.05
+
+# Multiple comparison correction method: holm | bonferroni | benjamini-hochberg | tukey
+multiple_comparison_correction: holm
+
+# Effect size interpretation thresholds (Cohen's conventions)
+effect_size_thresholds:
+  cohens_d:
+    small: 0.2
+    medium: 0.5
+    large: 0.8
+  eta_sq:
+    small: 0.01
+    medium: 0.06
+    large: 0.14
+  cramers_v:
+    small: 0.1
+    medium: 0.3
+    large: 0.5
+  r:
+    small: 0.1
+    medium: 0.3
+    large: 0.5
+
+# Outlier detection method: iqr | zscore | modified_zscore | mad
+outlier_method: iqr
+iqr_multiplier: 1.5
+
+# Normality test method: shapiro | kolmogorov_smirnov | anderson_darling
+normality_test: shapiro
+
+# Homogeneity of variance test: levene | bartlett | brown_forsythe
+homogeneity_test: levene
+
+# Whether to report exact p-values or round
+report_exact_p_values: true
+min_p_for_exact: 0.001
+
+# Missing value encodings to recognize
+missing_encodings:
+  - ""
+  - " "
+  - "-"
+  - "-999"
+  - "NA"
+  - "N/A"
+  - "na"
+  - "<LOD"
+  - "nd"
+  - "not detected"
+  - "null"
+  - "NaN"
+
+# Whether to impute missing values (false = mark only, never impute)
+impute_missing: false
+
+# Logging verbosity: quiet | normal | verbose
+log_level: normal
